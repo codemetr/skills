@@ -27,7 +27,7 @@ keyword hooks. Explicit skill invocation remains available when needed.
 ## Quick start
 
 Requires the .NET 10 SDK and the separately installed `Codemetr.CSharp.Tool`.
-New installations target tool **0.3.1**. Plugin **0.3.2** has an independent
+New installations target tool **0.4.0**. Plugin **0.3.3** has an independent
 version. Existing projects keep their pinned tool unless an upgrade is approved.
 If prerequisites are missing, the skills offer to install or restore them, wait
 for confirmation, then verify setup and continue the requested task.
@@ -123,6 +123,8 @@ private reports or private source fixtures. See [SECURITY.md](SECURITY.md).
 
 Tool 0.3.0 introduces opt-in C# duplication reports. Plugin 0.3.2 guides their
 use and explains scoped counts, clone locations and the 50-token default.
+Tool 0.4.0 and plugin 0.3.3 add reporting of duplicated code lines per selected
+file and across the selection.
 See the [tool reference](plugins/codemetr-csharp/references/tool.md#code-duplication).
 The tool manifest still records the version for each project-local installation.
 

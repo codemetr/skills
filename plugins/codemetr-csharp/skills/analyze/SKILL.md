@@ -71,7 +71,10 @@ minimum can be set with `--duplication-min-tokens N`. The default is 50 tokens.
 Report clone groups, per-file counts and matching locations. With paths or
 `--files-from`, the percentage uses measured selected files. Groups can contain
 unchanged counterparts. Distinguish a measured zero from unavailable results and
-surface syntax-invalid or inactive sources. Keep duplication advisory. If the
+surface syntax-invalid or inactive sources. In tool 0.4.0 or later, also report
+`lineDuplication` per file and for the selection. State the number of duplicated
+over eligible lines and the percentage. Use the reported aggregate instead of
+averaging the individual percentages. Keep duplication advisory. If the
 selected pin predates the feature, report that limitation and preserve the pin.
 
 ## Explain

@@ -38,19 +38,19 @@ local installation can be created from the target repository root:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Tool --version 0.3.1
+dotnet tool install Codemetr.CSharp.Tool --version 0.4.0
 dotnet tool run codemetr-csharp --help
 ```
 
 Do not create or overwrite a manifest that already exists. If the tool is
 already declared but not restored, ask before running `dotnet tool restore`.
 Do not automatically update a pinned version. The plugin version and tool
-version are independent; new installations in these examples target tool `0.3.1`.
+version are independent; new installations in these examples target tool `0.4.0`.
 
 A global installation is an alternative, also requiring permission:
 
 ```bash
-dotnet tool install --global Codemetr.CSharp.Tool --version 0.3.1
+dotnet tool install --global Codemetr.CSharp.Tool --version 0.4.0
 codemetr-csharp --help
 ```
 
@@ -122,6 +122,14 @@ and is null when there is no measured selected file. A focused run still
 compares against eligible unchanged sources. Follow the upstream
 [measurement definition](https://github.com/codemetr/Codemetr.CSharp/blob/main/docs/measurement-definitions.md#code-duplication)
 for source exclusions, normalization and analysis limits.
+
+Tool 0.4.0 adds `duplication.lineDuplication` and
+`duplication.files[].lineDuplication`. Read `duplicatedLines` over
+`eligibleLines` for the line percentage. The totals sum the counts over
+selected, successfully parsed files. Each physical line occupied by a
+comparison token counts once per file, even where clone groups overlap.
+With a zero denominator the line percentage is null. The existing
+`filePercentage` still measures the share of affected files.
 
 ## Member-size feature availability
 

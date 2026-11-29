@@ -24,7 +24,7 @@ jobs:
       - name: Smoke-test published tool without its source
         shell: bash
         run: |
-          dotnet tool install Codemetr.CSharp.Tool --version 0.3.1 --tool-path "$RUNNER_TEMP/codemetr-tool" --source https://api.nuget.org/v3/index.json
+          dotnet tool install Codemetr.CSharp.Tool --version 0.4.0 --tool-path "$RUNNER_TEMP/codemetr-tool" --source https://api.nuget.org/v3/index.json
           "$RUNNER_TEMP/codemetr-tool/codemetr-csharp" --help
           "$RUNNER_TEMP/codemetr-tool/codemetr-csharp" check tests/fixtures/clean --format json
           "$RUNNER_TEMP/codemetr-tool/codemetr-csharp" analyze --root tests/fixtures/member-size --format json > "$RUNNER_TEMP/member-size.json"
@@ -33,7 +33,7 @@ jobs:
           with open(sys.argv[1], encoding="utf-8") as source:
               report = json.load(source)
           member = report["memberHotspots"][0]
-          assert report["version"] == "0.3.1", report["version"]
+          assert report["version"] == "0.4.0", report["version"]
           assert member["codeLines"] == 3, member
           assert member["statementCount"] == 3, member
           assert report["violations"][0]["rule"] == "memberStatements", report["violations"]
@@ -47,7 +47,12 @@ jobs:
           assert report["scope"] == "selection", report
           assert report["minimumTokens"] == 50, report
           assert report["corpusFileCount"] == 2, report
-          assert report["files"] == [{"file": "Copy.cs", "occurrenceCount": 1}], report
+          selected_file, = report["files"]
+          assert selected_file["file"] == "Copy.cs", report
+          assert selected_file["occurrenceCount"] == 1, report
+          counts = {"eligibleLines": 13, "duplicatedLines": 11, "percentage": 100.0 * 11 / 13}
+          assert selected_file["lineDuplication"] == counts, report
+          assert report["lineDuplication"] == counts, report
           assert report["filePercentage"] == 100, report
           assert len(report["groups"]) == 1, report
           assert [occurrence["file"] for occurrence in report["groups"][0]["occurrences"]] == ["Copy.cs", "Original.cs"], report
