@@ -38,19 +38,19 @@ local installation can be created from the target repository root:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Tool --version 0.2.0
+dotnet tool install Codemetr.CSharp.Tool --version 0.3.1
 dotnet tool run codemetr-csharp --help
 ```
 
 Do not create or overwrite a manifest that already exists. If the tool is
 already declared but not restored, ask before running `dotnet tool restore`.
 Do not automatically update a pinned version. The plugin version and tool
-version are independent; new installations in these examples target tool `0.2.0`.
+version are independent; new installations in these examples target tool `0.3.1`.
 
 A global installation is an alternative, also requiring permission:
 
 ```bash
-dotnet tool install --global Codemetr.CSharp.Tool --version 0.2.0
+dotnet tool install --global Codemetr.CSharp.Tool --version 0.3.1
 codemetr-csharp --help
 ```
 
@@ -104,12 +104,30 @@ types can limit the result. Run builds and tests separately when appropriate.
 Upstream documentation: https://github.com/codemetr/Codemetr.CSharp
 
 
+## Code duplication
+
+Tool 0.3.0 and later support an opt-in duplication report in text or schema-1 JSON.
+
+```bash
+dotnet tool run codemetr-csharp analyze --duplication --format json
+git -c core.quotePath=false diff --name-only HEAD |
+  dotnet tool run codemetr-csharp analyze --files-from - --duplication
+```
+
+Use `--duplication-min-tokens N` to change the default minimum of 50. Select
+files or directories for this file-level metric. The report exposes clone
+groups, all their source locations, and occurrences per measured selected
+file. Its file percentage counts selected files with at least one occurrence
+and is null when there is no measured selected file. A focused run still
+compares against eligible unchanged sources. Follow the upstream
+[measurement definition](https://github.com/codemetr/Codemetr.CSharp/blob/main/docs/measurement-definitions.md#code-duplication)
+for source exclusions, normalization and analysis limits.
+
 ## Member-size feature availability
 
 Published tool **0.2.0** provides the following member-size fields and rules.
 Older tool 0.1.0 does not. Preserve consuming repository pins and obtain approval
-for upgrades or new limits. Plugin **0.3.1** and the tool version are independent;
-plugin installation does not authorise upgrading a consumer's tool.
+for upgrades or new limits.
 
 - `members[].lines` remains the declaration span. New `codeLines` counts physical
   body-token lines excluding signatures, comments and braces. Multiline tokens

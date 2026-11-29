@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: Measure and explain C#/.NET code metrics with Codemetr. Use when users ask about code metrics, code quality analysis, complexity, coupling, maintainability, nesting or refactoring hotspots, including German requests such as Code-Metriken, Codemetriken, Code Metriken, Komplexität, Kopplung, Wartbarkeit, Verschachtelung or technischen Schulden. The user need not name Codemetr or this skill. Prefer guard for pass/fail checks or validating code changes. Only applies to C# sources; measures code rather than guessing values. Includes method length, long functions and German Methodenlänge or lange Methoden requests.
+description: Measure and explain C#/.NET code metrics with Codemetr. Use when users ask about code metrics, code quality analysis, complexity, coupling, maintainability, nesting or refactoring hotspots, including German requests such as Code-Metriken, Codemetriken, Code Metriken, Komplexität, Kopplung, Wartbarkeit, Verschachtelung or technischen Schulden. The user need not name Codemetr or this skill. Prefer guard for pass/fail checks or validating code changes. Only applies to C# sources; measures code rather than guessing values. Includes method length, long functions, code duplication, and German requests such as Methodenlänge, lange Methoden and Code-Duplikate.
 license: MIT
 compatibility: Requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. No source checkout of the tool is needed.
 ---
@@ -60,6 +60,19 @@ Published 0.1.0 has no member-size fields or rules. If absent, report that limit
 and use available member complexity; do not invent lengths or replace the pinned
 tool. No coverage is inferred from static hotspots. A Cover report may be discussed
 separately with its own source provenance; automatic joining is not implemented.
+
+## Code duplication
+
+For duplication requests with tool 0.3.0 or later, run
+`dotnet tool run codemetr-csharp analyze --duplication --format json`. Use an
+existing global tool if that is the selected installation. A user-requested
+minimum can be set with `--duplication-min-tokens N`. The default is 50 tokens.
+
+Report clone groups, per-file counts and matching locations. With paths or
+`--files-from`, the percentage uses measured selected files. Groups can contain
+unchanged counterparts. Distinguish a measured zero from unavailable results and
+surface syntax-invalid or inactive sources. Keep duplication advisory. If the
+selected pin predates the feature, report that limitation and preserve the pin.
 
 ## Explain
 
