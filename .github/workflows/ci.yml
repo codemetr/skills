@@ -58,6 +58,8 @@ jobs:
           assert len(report["groups"]) == 1, report
           assert [occurrence["file"] for occurrence in report["groups"][0]["occurrences"]] == ["Copy.cs", "Original.cs"], report
           PYTHON
+          "$RUNNER_TEMP/codemetr-tool/codemetr-csharp" analyze --root tests/fixtures/clean --solid --format json > "$RUNNER_TEMP/solid.json"
+          jq -e '(.solidCoverage | keys) == ["d", "i", "l", "o", "s"] and .solidCoverage.s.coveredFiles == 1' "$RUNNER_TEMP/solid.json"
       - name: Smoke-test published cover tool without its source
         shell: bash
         run: |

@@ -40,6 +40,13 @@ or an unconditional success fallback.
 Also surface warnings and skipped or unverified code. A missing or failed tool
 invocation is a blocker, never a passing check.
 
+For a SOLID design review, use the
+[case-by-case review guide](../../references/solid-review.md). Keep the existing
+guard verdict separate from advisory SOLID observations. When the repository
+already enforces a namespace boundary with `check --solid-principle D`, validate
+the configured boundary and its scope. The explicit D check can return 2 for
+incomplete evidence, including when a known violating reference appears.
+
 ## Fix without weakening the gate
 
 When code edits are requested, make focused, behavior-preserving fixes, run the

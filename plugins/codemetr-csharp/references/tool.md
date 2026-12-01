@@ -38,19 +38,19 @@ local installation can be created from the target repository root:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Tool --version 0.4.1
+dotnet tool install Codemetr.CSharp.Tool --version 0.5.0
 dotnet tool run codemetr-csharp --help
 ```
 
 Do not create or overwrite a manifest that already exists. If the tool is
 already declared but not restored, ask before running `dotnet tool restore`.
 Do not automatically update a pinned version. The plugin version and tool
-version are independent; new installations in these examples target tool `0.4.1`.
+version are independent; new installations in these examples target tool `0.5.0`.
 
 A global installation is an alternative, also requiring permission:
 
 ```bash
-dotnet tool install --global Codemetr.CSharp.Tool --version 0.4.1
+dotnet tool install --global Codemetr.CSharp.Tool --version 0.5.0
 codemetr-csharp --help
 ```
 
