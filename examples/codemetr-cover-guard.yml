@@ -24,9 +24,20 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet tool restore
-      - run: dotnet tool run codemetr-csharp-cover check --base "origin/${{ github.base_ref || 'main' }}" --format github --output codemetr-cover.json
+      - name: Check coverage
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          base=()
+          if [[ -n "$BASE_SHA" && "$BASE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            base=(--base "$BASE_SHA")
+          fi
+          dotnet tool run codemetr-csharp-cover -- check "${base[@]}" --format github \
+            --output "$RUNNER_TEMP/codemetr-cover-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: codemetr-cover-report
-          path: codemetr-cover.json
+          path: ${{ runner.temp }}/codemetr-cover-report.json
+          if-no-files-found: ignore

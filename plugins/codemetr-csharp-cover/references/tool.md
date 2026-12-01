@@ -47,7 +47,7 @@ With user approval, a new local installation from the target repository root:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Cover.Tool --version 0.1.1
+dotnet tool install Codemetr.CSharp.Cover.Tool --version 0.1.4
 dotnet tool run codemetr-csharp-cover --help
 dotnet tool run codemetr-csharp-cover doctor --format text
 ```
@@ -55,8 +55,8 @@ dotnet tool run codemetr-csharp-cover doctor --format text
 Do not create or overwrite a manifest that already exists; add the tool to it
 instead. If the tool is declared but not restored, ask before `dotnet tool
 restore`. Do not update a pinned version automatically. Plugin and tool versions
-are independent; these instructions target tool `0.1.1`. A global installation
-(`dotnet tool install --global Codemetr.CSharp.Cover.Tool --version 0.1.1`) also
+are independent; these instructions target tool `0.1.4`. A global installation
+(`dotnet tool install --global Codemetr.CSharp.Cover.Tool --version 0.1.4`) also
 needs permission. Restoring from NuGet needs network access; measuring is local.
 Never ask for credentials in chat or write them into the repository.
 

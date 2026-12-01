@@ -27,7 +27,7 @@ keyword hooks. Explicit skill invocation remains available when needed.
 ## Quick start
 
 Requires the .NET 10 SDK and the separately installed `Codemetr.CSharp.Tool`.
-New installations target tool **0.4.0**. Plugin **0.3.3** has an independent
+New installations target tool **0.4.1**. Plugin **0.3.4** has an independent
 version. Existing projects keep their pinned tool unless an upgrade is approved.
 If prerequisites are missing, the skills offer to install or restore them, wait
 for confirmation, then verify setup and continue the requested task.
@@ -52,7 +52,7 @@ Start a new session (or reload plugins), then invoke:
 /codemetr-csharp-cover:coverage-guard
 ```
 
-The coverage plugin needs `Codemetr.CSharp.Cover.Tool` **0.1.1** and a Coverlet package in each test project
+The coverage setup uses `Codemetr.CSharp.Cover.Tool` **0.1.4** and requires a Coverlet package in each test project
 (`coverlet.collector` on VSTest, `coverlet.MTP` on Microsoft.Testing.Platform); see the
 [coverage setup](INSTALL.md#coverage-plugin).
 
