@@ -6,7 +6,7 @@ powered by the Codemetr .NET tools [`codemetr-csharp`](https://github.com/codeme
 
 | Plugin | Skills |
 | --- | --- |
-| `codemetr-csharp` | `analyze`: measure and explain hotspots; `guard`: validate changes without weakening quality rules |
+| `codemetr-csharp` | `analyze`: explain measured hotspots and review SOLID evidence; `guard`: validate changes without weakening quality rules |
 | `codemetr-csharp-cover` | `coverage`: coverage per member, risky untested code, worklists below a threshold; `coverage-guard`: diff coverage and closing gaps with meaningful tests |
 
 You do not need to name Codemetr or invoke a slash command. Once installed and
@@ -16,6 +16,7 @@ enabled, the skills can be selected by the agent for natural-language requests:
 - "Welche Methoden sind lang, obwohl sie kaum Verzweigungen haben?"
 - "Welche Klassen haben eine hohe Komplexität oder Kopplung?"
 - "Prüfe meine C#-Änderungen auf Codequalität und Grenzwertverletzungen."
+- "Prüfe die SOLID-Hinweise für diese C#-Klasse am Code. Welche sind begründet?"
 - "Check whether this refactoring worsens our C# complexity metrics."
 - "Wie hoch ist die Testabdeckung und welche Methoden sind ungetestet?"
 - "Zeige alle Stellen unter 80 Prozent Abdeckung."
@@ -27,7 +28,7 @@ keyword hooks. Explicit skill invocation remains available when needed.
 ## Quick start
 
 Requires the .NET 10 SDK and the separately installed `Codemetr.CSharp.Tool`.
-New installations target tool **0.4.1**. Plugin **0.3.4** has an independent
+New installations target tool **0.4.1**. Plugin **0.3.5** has an independent
 version. Existing projects keep their pinned tool unless an upgrade is approved.
 If prerequisites are missing, the skills offer to install or restore them, wait
 for confirmation, then verify setup and continue the requested task.
@@ -89,6 +90,14 @@ Claude Code and Copilot CLI use `.claude-plugin/marketplace.json`; Codex uses
 manifest. Copilot CLI compatibility follows GitHub's documented manifest support;
 installation and skill activation have not yet been runtime-tested in Copilot.
 Other clients may support the portable skills, but are not yet tested.
+
+## SOLID review
+
+The analyze skill checks a concrete design concern against C# source, callers,
+contracts and tests. Published tool 0.4.1 provides ordinary metrics. The skill
+can review the code directly with that version and can interpret SOLID reports
+from a tool version that supports them.
+[Case-by-case review guide](plugins/codemetr-csharp/references/solid-review.md)
 
 ## A skill is not mandatory enforcement
 

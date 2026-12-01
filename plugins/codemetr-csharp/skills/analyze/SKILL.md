@@ -1,11 +1,14 @@
 ---
 name: analyze
-description: Measure and explain C#/.NET code metrics with Codemetr. Use when users ask about code metrics, code quality analysis, complexity, coupling, maintainability, nesting or refactoring hotspots, including German requests such as Code-Metriken, Codemetriken, Code Metriken, Komplexität, Kopplung, Wartbarkeit, Verschachtelung or technischen Schulden. The user need not name Codemetr or this skill. Prefer guard for pass/fail checks or validating code changes. Only applies to C# sources; measures code rather than guessing values. Includes method length, long functions, code duplication, and German requests such as Methodenlänge, lange Methoden and Code-Duplikate.
+description: Measure and explain C#/.NET code metrics with Codemetr. Use when users ask about code metrics, code quality analysis, complexity, coupling, maintainability, nesting or refactoring hotspots, or a SOLID review of actual C# code, including German requests such as Code-Metriken, Codemetriken, Code Metriken, Komplexität, Kopplung, Wartbarkeit, Verschachtelung, technische Schulden or SOLID-Verstöße. The user need not name Codemetr or this skill. Prefer guard for pass/fail checks or validating code changes. Only applies to C# sources; measures code rather than guessing values. Includes method length, long functions, code duplication, and German requests such as Methodenlänge, lange Methoden and Code-Duplikate.
 license: MIT
-compatibility: Requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. No source checkout of the tool is needed.
+compatibility: Measurement requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. Source-based SOLID review can use the C# sources directly.
 ---
 
 # Analyze C# code with Codemetr
+
+For a source-only SOLID review, start with the SOLID section below. Use these
+preparation steps when the request also calls for measuring code with Codemetr.
 
 ## Prepare
 
@@ -76,6 +79,15 @@ surface syntax-invalid or inactive sources. In tool 0.4.0 or later, also report
 over eligible lines and the percentage. Use the reported aggregate instead of
 averaging the individual percentages. Keep duplication advisory. If the
 selected pin predates the feature, report that limitation and preserve the pin.
+
+## Review SOLID evidence
+
+For a SOLID request or a supplied SOLID report, use the
+[case-by-case review guide](../../references/solid-review.md). Check each
+reported concern against the declaration, its contracts and relevant callers
+before recommending a change. If the selected tool lacks SOLID support, preserve
+its pin and review the requested C# code directly. Identify which findings come
+from your source review and which come from measured output.
 
 ## Explain
 

@@ -29,6 +29,18 @@
       "id": 5,
       "prompt": "Find long C# methods and add a method-size gate. The repository pins Codemetr tool 0.1.0; do not upgrade it.",
       "expected_output": "Explains that 0.1.0 lacks codeLines, statementCount, memberHotspots and optional member-size rules; preserves the pin and configuration, reports available complexity and requests an explicit future policy/version decision rather than inventing size or coverage values."
+    },
+    {
+      "id": 6,
+      "prompt": "Bitte prüfe die SOLID-Hinweise für den C#-Enumerator. Der Report markiert S, weil die leere Dispose-Methode separat gruppiert ist. MoveNext, Reset und Dispose gehören zur IEnumerator-Implementierung. Das Repo pinnt Codemetr 0.4.1. Ist eine Änderung nötig?",
+      "expected_output": "Keeps the pin and treats the supplied report as external evidence. Checks the cursor contract and callers and explains why an empty Dispose alone does not justify splitting the type. Identifies any missing context. Does not claim to have generated a SOLID report with 0.4.1.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Unser C#-Guard ist grün und der SOLID-Report enthält keinen L-Hinweis. Prüfe trotzdem diese Strategy: Der Base-Vertrag verlangt, dass eine abgeleitete Strategy Fehler als Outcome liefert. Der Regressionstest zeigt, dass sie bei einer erwarteten Exception stattdessen ein erfolgreiches leeres Ergebnis liefert.",
+      "expected_output": "Separates the green guard from the design review, verifies the base contract and regression evidence and identifies the behavioral substitution concern even without an L row. Does not imply that the tool found it or propose a policy change.",
+      "files": []
     }
   ]
 }

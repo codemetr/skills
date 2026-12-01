@@ -1,6 +1,6 @@
 {
   "name": "codemetr-csharp",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Analyze C# code metrics and enforce existing quality guards with the Codemetr .NET tool.",
   "skills": "./skills/"
 }
