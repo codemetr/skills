@@ -8,7 +8,7 @@ inspect the changed code and the callers or contracts needed to understand it.
 ## Establish the evidence
 
 - Check the selected executable's `--help` or the supplied report's version and
-  scope. Published Codemetr.CSharp.Tool 0.4.1 has no SOLID options. Preserve the
+  scope. Codemetr.CSharp.Tool 0.5.0 adds SOLID options. For older versions, preserve the
   pin and proceed with a source review when dedicated SOLID measurement is
   unavailable. Ordinary metrics can help choose where to look.
 - Where the selected version supports it, use `analyze --solid` or

@@ -34,7 +34,7 @@ If there is no existing tool manifest:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Tool --version 0.4.1
+dotnet tool install Codemetr.CSharp.Tool --version 0.5.0
 dotnet tool run codemetr-csharp --help
 ```
 
@@ -53,7 +53,7 @@ Installation and restoration use your configured NuGet sources.
 ### Alternative: global installation
 
 ```bash
-dotnet tool install --global Codemetr.CSharp.Tool --version 0.4.1
+dotnet tool install --global Codemetr.CSharp.Tool --version 0.5.0
 codemetr-csharp --help
 ```
 
@@ -298,7 +298,7 @@ before switching to GitHub.
 ## Duplication compatibility
 
 Tool 0.3.0 or later supports `analyze --duplication`. The plugin and executable
-have independent versions. The verified setup uses plugin 0.3.4 with tool 0.4.1 for duplicated-line
+have independent versions. The verified setup uses plugin 0.3.5 with tool 0.5.0 for duplicated-line
 guidance and refer to the [tool reference](plugins/codemetr-csharp/references/tool.md#code-duplication)
 for scope and reporting.
 

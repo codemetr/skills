@@ -6,7 +6,7 @@ Tool **0.2.0** introduced `codeLines`, `statementCount`, `memberHotspots`,
 the installed version provides. Keep the project's current pin unless an
 upgrade is approved.
 
-With the verified tool 0.4.1, analyze the intended source using
+With the verified tool 0.5.0, analyze the intended source using
 `codemetr-csharp analyze src --format json --top 10` (prefix with `dotnet tool run`
 for a local installation). Inspect memberHotspots with exact source/overload identity.
 Code lines and syntactic statements distinguish a long flat method from a short

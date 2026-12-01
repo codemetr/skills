@@ -6,7 +6,7 @@ without a tool manifest, create one and install the published version:
 
 ```bash
 dotnet new tool-manifest
-dotnet tool install Codemetr.CSharp.Tool --version 0.4.1
+dotnet tool install Codemetr.CSharp.Tool --version 0.5.0
 dotnet tool restore
 dotnet tool run codemetr-csharp -- --version
 dotnet tool run codemetr-csharp -- check src --format text

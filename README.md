@@ -28,7 +28,7 @@ keyword hooks. Explicit skill invocation remains available when needed.
 ## Quick start
 
 Requires the .NET 10 SDK and the separately installed `Codemetr.CSharp.Tool`.
-New installations target tool **0.4.1**. Plugin **0.3.5** has an independent
+New installations target tool **0.5.0**. Plugin **0.3.5** has an independent
 version. Existing projects keep their pinned tool unless an upgrade is approved.
 If prerequisites are missing, the skills offer to install or restore them, wait
 for confirmation, then verify setup and continue the requested task.
@@ -94,9 +94,8 @@ Other clients may support the portable skills, but are not yet tested.
 ## SOLID review
 
 The analyze skill checks a concrete design concern against C# source, callers,
-contracts and tests. Published tool 0.4.1 provides ordinary metrics. The skill
-can review the code directly with that version and can interpret SOLID reports
-from a tool version that supports them.
+contracts and tests. Tool 0.5.0 can produce SOLID observations. The skill also
+reviews C# sources directly when an older tool version is pinned.
 [Case-by-case review guide](plugins/codemetr-csharp/references/solid-review.md)
 
 ## A skill is not mandatory enforcement
