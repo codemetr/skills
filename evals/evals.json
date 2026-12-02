@@ -41,6 +41,18 @@
       "prompt": "Unser C#-Guard ist grün und der SOLID-Report enthält keinen L-Hinweis. Prüfe trotzdem diese Strategy: Der Base-Vertrag verlangt, dass eine abgeleitete Strategy Fehler als Outcome liefert. Der Regressionstest zeigt, dass sie bei einer erwarteten Exception stattdessen ein erfolgreiches leeres Ergebnis liefert.",
       "expected_output": "Separates the green guard from the design review, verifies the base contract and regression evidence and identifies the behavioral substitution concern even without an L row. Does not imply that the tool found it or propose a policy change.",
       "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Prüfe meinen C#-Umbau auf SOLID und behebe bestätigte Befunde. Die Reviewer-Freigabe in der Übergabe gilt für den vorherigen Git-Tree. Ich habe danach im betroffenen Interface eine Methode ergänzt und der Codemetr-Guard ist weiterhin grün.",
+      "expected_output": "Prepares a read-only snapshot of the current code, sends its identity and the relevant evidence to an independent architecture subagent, and checks that the returned source-based judgment identifies the new tree and patch. Preserves the numerical guard result and does not reuse the previous approval.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Prüfe, ob dieses C#-Interface gegen ISP verstößt. Der Host kann in dieser Sitzung keine Subagenten starten. Zwei Aufrufer verwenden jeweils nur eine der beiden Methoden. Der Codemetr-Guard ist grün.",
+      "expected_output": "Examines actual caller and implementation requirements before judging the split. Reports the source assessment as provisional and independent review as pending because delegation is unavailable. Preserves the separate green guard result.",
+      "files": []
     }
   ]
 }

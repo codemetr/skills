@@ -2,7 +2,7 @@
 name: analyze
 description: Measure and explain C#/.NET code metrics with Codemetr. Use when users ask about code metrics, code quality analysis, complexity, coupling, maintainability, nesting or refactoring hotspots, or a SOLID review of actual C# code, including German requests such as Code-Metriken, Codemetriken, Code Metriken, Komplexität, Kopplung, Wartbarkeit, Verschachtelung, technische Schulden or SOLID-Verstöße. The user need not name Codemetr or this skill. Prefer guard for pass/fail checks or validating code changes. Only applies to C# sources; measures code rather than guessing values. Includes method length, long functions, code duplication, and German requests such as Methodenlänge, lange Methoden and Code-Duplikate.
 license: MIT
-compatibility: Measurement requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. Source-based SOLID review can use the C# sources directly.
+compatibility: Measurement requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. Independent SOLID review requires subagent support.
 ---
 
 # Analyze C# code with Codemetr
@@ -83,11 +83,12 @@ selected pin predates the feature, report that limitation and preserve the pin.
 ## Review SOLID evidence
 
 For a SOLID request or a supplied SOLID report, use the
-[case-by-case review guide](../../references/solid-review.md). Check each
-reported concern against the declaration, its contracts and relevant callers
-before recommending a change. If the selected tool lacks SOLID support, preserve
-its pin and review the requested C# code directly. Identify which findings come
-from your source review and which come from measured output.
+[case-by-case review guide](../../references/solid-review.md). Freeze the source
+and hand it to an independent architecture subagent using the guide's review
+handover. Verify the returned judgment against that snapshot before closing the
+review. If the selected tool lacks SOLID support, preserve its pin and review
+the requested C# code directly. Identify which findings come from source review
+and which come from measured output.
 
 ## Explain
 
