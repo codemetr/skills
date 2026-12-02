@@ -2,7 +2,7 @@
 name: guard
 description: Check C#/.NET code against Codemetr quality limits, investigate violations and verify refactorings. Use for quality gates, checking C# changes, complexity regressions, failing metric checks, or German requests such as Qualitätsprüfung, Qualitätsregeln prüfen, Änderungen auf Codequalität prüfen, Code-Metriken prüfen, Grenzwerte prüfen or Refactoring absichern. The user need not name Codemetr, guard or this skill. Prefer analyze for exploratory measurements and hotspot explanations. Complements build/tests, not a general security or non-C# code scanner.
 license: MIT
-compatibility: Requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. A skill is advisory; enforce mandatory checks in CI.
+compatibility: Requires shell access, the .NET 10 SDK, and Codemetr.CSharp.Tool. Independent SOLID review requires subagent support.
 ---
 
 # Guard C# changes
@@ -41,11 +41,13 @@ Also surface warnings and skipped or unverified code. A missing or failed tool
 invocation is a blocker, never a passing check.
 
 For a SOLID design review, use the
-[case-by-case review guide](../../references/solid-review.md). Keep the existing
-guard verdict separate from advisory SOLID observations. When the repository
-already enforces a namespace boundary with `check --solid-principle D`, validate
-the configured boundary and its scope. The explicit D check can return 2 for
-incomplete evidence, including when a known violating reference appears.
+[case-by-case review guide](../../references/solid-review.md), including the
+independent architecture subagent and its handover on a frozen snapshot. When
+fixing a SOLID concern, obtain a fresh review of the final candidate after any
+edit. Report the guard verdict and the SOLID review status. When the repository
+already enforces a namespace boundary with `check --solid-principle D`,
+validate the configured boundary and its scope. The explicit D check can return
+2 for incomplete evidence, including when a known violating reference appears.
 
 ## Fix without weakening the gate
 
